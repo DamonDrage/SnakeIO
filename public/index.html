@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>NEON SNAKE .io</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- ===================== HUD (in-game) ===================== -->
+<div id="hud" class="hidden">
+  <div id="scorebox">
+    <div class="stat"><span class="lbl">SCORE</span><span id="score">0</span></div>
+    <div class="stat"><span class="lbl">LENGTH</span><span id="length">0</span></div>
+    <div class="stat"><span class="lbl">KILLS</span><span id="kills">0</span></div>
+  </div>
+  <div id="leaderboard">
+    <div class="lb-title">◆ LEADERBOARD</div>
+    <ol id="lb-list"></ol>
+    <div id="playercount"></div>
+  </div>
+  <canvas id="minimap" width="180" height="180"></canvas>
+  <div id="boosthint">steer with <b>mouse</b> · hold <b>SPACE</b> / <b>click</b> to boost</div>
+</div>
+
+<!-- ===================== MENU ===================== -->
+<div id="menu">
+  <div class="menu-card">
+    <h1 class="logo">NEON&nbsp;<span>SNAKE</span><small>.io</small></h1>
+    <p class="tag">eat · grow · boost · dominate the arena</p>
+
+    <input id="nick" maxlength="16" placeholder="Enter your name" autocomplete="off" />
+
+    <div class="section-label">SKIN STYLE</div>
+    <div id="skinPicker" class="skin-picker">
+      <button data-skin="solid" class="skin-btn">Solid</button>
+      <button data-skin="gradient" class="skin-btn active">Gradient</button>
+      <button data-skin="rainbow" class="skin-btn">Rainbow</button>
+      <button data-skin="stripes" class="skin-btn">Stripes</button>
+      <button data-skin="neon" class="skin-btn">Neon Glow</button>
+    </div>
+
+    <div class="colors">
+      <label class="color-field"><span>Colour 1</span><input type="color" id="c1" value="#00e5ff" /></label>
+      <label class="color-field" id="c2wrap"><span>Colour 2</span><input type="color" id="c2" value="#7b2ff7" /></label>
+      <label class="glow-field"><input type="checkbox" id="glow" checked /> <span>Glow</span></label>
+    </div>
+
+    <div class="swatches" id="swatches"></div>
+
+    <div class="preview-wrap">
+      <div class="section-label">PREVIEW</div>
+      <canvas id="preview" width="360" height="90"></canvas>
+    </div>
+
+    <button id="play">PLAY&nbsp;▶</button>
+    <div id="conn-status" class="conn"></div>
+
+    <div class="controls-help">
+      <span>🖱️ move — mouse</span><span>⚡ boost — space / click</span>
+    </div>
+  </div>
+  <div class="menu-foot">Share your machine's LAN address with friends to play together on the same network — or deploy the server to play worldwide.</div>
+</div>
+
+<!-- ===================== DEATH ===================== -->
+<div id="death" class="hidden">
+  <div class="death-card">
+    <h2>YOU DIED</h2>
+    <div class="death-stats">
+      <div><span class="lbl">FINAL SCORE</span><b id="d-score">0</b></div>
+      <div><span class="lbl">LENGTH</span><b id="d-mass">0</b></div>
+      <div><span class="lbl">KILLS</span><b id="d-kills">0</b></div>
+    </div>
+    <button id="respawn">PLAY AGAIN ▶</button>
+    <button id="tomenu" class="ghost">Change skin</button>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="client.js"></script>
+</body>
+</html>
